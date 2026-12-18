@@ -18,7 +18,6 @@ import GallerySection from './components/sections/GallerySection'
 import HeroSection from './components/sections/HeroSection'
 import InvitationScrollSection from './components/sections/InvitationScrollSection'
 import WeddingInfoSection from './components/sections/WeddingInfoSection'
-import GuestLinkModal from './components/ui/GuestLinkModal'
 import MusicButton from './components/ui/MusicButton'
 import ScrollProgressBar from './components/ui/ScrollProgressBar'
 
@@ -35,7 +34,6 @@ export default function App() {
   const [doorsOpening, setDoorsOpening] = useState(startOpen)
   const contentRef = useRef(null)
   const [guestName, setGuestName] = useGuestName()
-  const [shareOpen, setShareOpen] = useState(() => typeof window !== 'undefined' && (new URLSearchParams(window.location.search).get('host') === '1' || new URLSearchParams(window.location.search).get('share') === '1'))
   const audio = useAudioPlayer(invitation.music)
 
   useBidirectionalScroll(contentRef, mainVisible)
@@ -168,26 +166,9 @@ export default function App() {
           <div data-section-depth><CeremonyTimelineSection /></div>
           <div data-section-depth><GallerySection /></div>
         </main>
-        <FooterSection onOpenShare={() => setShareOpen(true)} />
+        <FooterSection />
       </div>
       {envelopeDone ? <MusicButton isPlaying={audio.isPlaying} onToggle={audio.toggle} onNext={audio.nextTrack} hasPlaylist={audio.hasPlaylist} trackTitle={audio.currentTrack?.title} /> : null}
-      <GuestLinkModal
-        open={shareOpen}
-        onClose={() => setShareOpen(false)}
-        initialName={guestName}
-        onPreview={(nextName) => {
-          setGuestName(nextName)
-          const url = new URL(window.location.href)
-          url.searchParams.delete('host')
-          url.searchParams.delete('share')
-          if (nextName) url.searchParams.set('to', nextName)
-          else url.searchParams.delete('to')
-          window.history.replaceState({}, '', url.toString())
-          setDoorsOpening(false)
-          setEnvelopeDone(false)
-          window.scrollTo(0, 0)
-        }}
-      />
     </MotionConfig>
   )
 }
