@@ -1,10 +1,10 @@
 import { useState } from 'react'
+import { parseInviteRoute } from '@lurnlurn/guest-kit'
 
-/** Reads ?to=Name (or ?guest=Name) and allows live host preview updates. */
+/** Reads dynamic route /invite/:guestSlug, /to/:guestSlug, or ?to=Name */
 export function useGuestName() {
   return useState(() => {
     if (typeof window === 'undefined') return ''
-    const params = new URLSearchParams(window.location.search)
-    return (params.get('to') || params.get('guest') || '').trim().slice(0, 80)
+    return parseInviteRoute(window.location.pathname, window.location.search).guestName
   })
 }

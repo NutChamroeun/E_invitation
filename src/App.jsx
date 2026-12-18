@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { buildGuestInviteUrl, parseInviteRoute } from '@lurnlurn/guest-kit'
 import { MotionConfig } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -22,8 +23,12 @@ import MusicButton from './components/ui/MusicButton'
 import ScrollProgressBar from './components/ui/ScrollProgressBar'
 
 gsap.registerPlugin(ScrollTrigger)
+const DashboardPage = lazy(() => import('./pages/DashboardPage'))
 
 export default function App() {
+  const [routeView, setRouteView] = useState(() =>
+    typeof window !== 'undefined' ? parseInviteRoute(window.location.pathname, window.location.search).view : 'invitation',
+  )
   const startOpen = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('open') === '1'
   const [envelopeDone, setEnvelopeDone] = useState(startOpen)
   const [mainVisible, setMainVisible] = useState(startOpen)
@@ -56,7 +61,18 @@ export default function App() {
       gsap.ticker.remove(tick)
       lenis.destroy()
     }
-  }, [envelopeDone])
+  }, [envelopeDone, routeView])
+
+  // Sync browser back/forward navigation between /dashboard and /invite/:slug
+  useEffect(() => {
+    const onPop = () => {
+      const parsed = parseInviteRoute(window.location.pathname, window.location.search)
+      setRouteView(parsed.view)
+      setGuestName(parsed.guestName)
+    }
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [setGuestName])
 
   // Always start at the top Hero homepage (never restore a stale mid-page scroll position)
   useEffect(() => {
@@ -67,7 +83,7 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    const lock = envelopeDone ? '' : 'hidden'
+    const lock = envelopeDone || routeView === 'dashboard' ? '' : 'hidden'
     document.documentElement.style.overflow = lock
     document.body.style.overflow = lock
     if (envelopeDone) {
@@ -77,12 +93,33 @@ export default function App() {
       document.documentElement.style.overflow = ''
       document.body.style.overflow = ''
     }
-  }, [envelopeDone])
+  }, [envelopeDone, routeView])
 
   const handleOpenStart = () => {
     if (invitation.music.playOnOpen && !audio.isPlaying) {
       audio.play()
     }
+  }
+
+  if (routeView === 'dashboard') {
+    return (
+      <MotionConfig reducedMotion="user">
+        <LinenBackdrop />
+        <Suspense fallback={<div className="flex min-h-dvh items-center justify-center font-khmer text-plum">កំពុងដំណើរការ...</div>}>
+          <DashboardPage
+            onOpenInvitation={(name) => {
+              const target = name ? buildGuestInviteUrl(window.location.origin, name) : `${window.location.origin}/`
+              window.history.pushState({}, '', target)
+              setGuestName(name || '')
+              setRouteView('invitation')
+              setDoorsOpening(false)
+              setEnvelopeDone(false)
+              window.scrollTo(0, 0)
+            }}
+          />
+        </Suspense>
+      </MotionConfig>
+    )
   }
 
   return (

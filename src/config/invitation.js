@@ -105,8 +105,8 @@ export const invitation = {
   music: {
     /** Playlist of wedding songs (auto-advances and loops seamlessly). */
     tracks: [
-      { title: 'ស្នេហ៍បរិសុទ្ធ — CHIWAWA', src: './audio/wedding-music.mp3' },
-      { title: 'ព្រះថោង — All3rgy', src: './audio/preah-thong.mp3' },
+      { title: 'ស្នេហ៍បរិសុទ្ធ — CHIWAWA', src: '/audio/wedding-music.mp3' },
+      { title: 'ព្រះថោង — All3rgy', src: '/audio/preah-thong.mp3' },
     ],
     volume: 0.3,
     /** Start playing when the guest taps to open the invitation. */

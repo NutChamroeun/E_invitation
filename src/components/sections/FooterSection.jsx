@@ -145,7 +145,7 @@ export default function FooterSection({ onOpenShare }) {
           className="inline-flex cursor-pointer items-center gap-2.5 rounded-full border border-gold/50 bg-cream/88 px-3.5 py-1.5 shadow-[0_6px_20px_rgba(62,39,77,0.08)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-gold hover:bg-cream hover:shadow-[0_10px_24px_rgba(62,39,77,0.14)]"
         >
           <img
-            src="./images/lurnlurn-logo.webp"
+            src="/images/lurnlurn-logo.webp"
             alt="LurnLurn Cambodia"
             loading="lazy"
             className="h-6 w-6 rounded-md border border-gold/60 object-cover"

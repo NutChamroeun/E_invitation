@@ -4,7 +4,7 @@ import gsap from 'gsap'
 import { decor } from '../../lib/images'
 import GoldenParticles from '../effects/GoldenParticles'
 
-const VIDEO_SRC = './video/intro-gatefold.mp4'
+const VIDEO_SRC = '/video/intro-gatefold.mp4'
 
 // Precomputed petal & gold dust burst vectors as the 3D doors part to reveal your homepage
 const BURST_PARTICLES = Array.from({ length: 18 }, (_, i) => {
