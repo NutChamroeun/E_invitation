@@ -1,7 +1,15 @@
 {
   "rewrites": [
     {
-      "source": "/((?!assets/|images/|audio/|video/|favicon\\.ico).*)",
+      "source": "/invite/:slug",
+      "destination": "/api/invite?slug=:slug"
+    },
+    {
+      "source": "/to/:slug",
+      "destination": "/api/invite?slug=:slug"
+    },
+    {
+      "source": "/((?!api/|assets/|images/|audio/|video/|favicon\\.ico).*)",
       "destination": "/index.html"
     }
   ]
