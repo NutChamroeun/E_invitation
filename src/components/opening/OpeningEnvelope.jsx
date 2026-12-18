@@ -243,31 +243,45 @@ export default function OpeningEnvelope({ guestName, onOpenStart, onRevealMain, 
           ))}
         </div>
 
-        {/* ── PERSONALIZED GUEST NAME PLAQUE ON FRONT OF E-INVITATION PAPER (when ?to=Name) ── */}
+        {/* ── COUTURE CALLIGRAPHIC GUEST NAME CALLOUT ON FRONT PAPER (NO HEAVY BOX) ── */}
         {guestName ? (
           <div
-            style={{ paddingTop: 'max(9dvh, env(safe-area-inset-top, 20px))', perspective: '1200px' }}
-            className="pointer-events-none absolute inset-x-0 top-0 z-30 flex justify-center px-6"
+            style={{ paddingTop: 'max(8.5dvh, env(safe-area-inset-top, 20px))', perspective: '1200px' }}
+            className="pointer-events-none absolute inset-x-0 top-0 z-30 flex justify-center px-8"
           >
             <div
               ref={guestCardRef}
-              className="preserve-3d relative w-full max-w-[300px] rounded-[22px] border border-gold/70 bg-[#FCF9F4]/80 px-5 py-3.5 text-center shadow-[0_14px_34px_rgba(52,32,68,0.16),inset_0_1px_0_rgba(255,255,255,0.92)] backdrop-blur-md sm:max-w-[340px] sm:px-6 sm:py-4"
+              style={{
+                background:
+                  'radial-gradient(ellipse 66% 58% at 50% 50%, rgba(251,247,239,0.9) 0%, rgba(251,247,239,0.42) 48%, rgba(251,247,239,0) 74%)',
+              }}
+              className="preserve-3d relative flex w-full max-w-[272px] flex-col items-center px-5 py-4 text-center sm:max-w-[310px]"
             >
-              <div className="pointer-events-none absolute inset-[4px] rounded-[17px] border border-gold/35" aria-hidden="true" />
-              <p className="font-khmer relative z-10 text-xs font-bold text-gold-dark sm:text-[13px]">
+              {/* Delicate top champagne-gold filigree crown */}
+              <svg viewBox="0 0 180 18" className="mb-1 h-4 w-36 text-gold-dark/85" fill="none" aria-hidden="true">
+                <path d="M12 10H68M112 10H168" stroke="currentColor" strokeOpacity="0.55" strokeWidth="0.9" strokeLinecap="round" />
+                <path d="M74 10C80 4 86 4 90 10C94 4 100 4 106 10C100 15 94 15 90 10C86 15 80 15 74 10Z" stroke="currentColor" strokeWidth="1" fill="#E8D59C" fillOpacity="0.45" />
+                <circle cx="90" cy="10" r="1.8" fill="currentColor" />
+              </svg>
+
+              <p className="font-khmer text-[12px] font-bold tracking-wide text-gold-dark drop-shadow-[0_1px_6px_rgba(255,250,242,1)] sm:text-[13px]">
                 សូមគោរពអញ្ជើញ
               </p>
-              <p className="font-serif-en relative z-10 -mt-0.5 text-[9.5px] font-semibold tracking-[0.3em] text-ink-muted uppercase">
-                Respectfully Inviting
-              </p>
-              <div className="relative z-10 my-1.5 flex items-center justify-center gap-2">
-                <span className="h-px w-8 bg-gradient-to-r from-transparent to-gold/80" />
-                <span className="h-1.5 w-1.5 rotate-45 bg-gold" />
-                <span className="h-px w-8 bg-gradient-to-l from-transparent to-gold/80" />
-              </div>
-              <p className="font-moul relative z-10 text-[16px] leading-[1.7] text-[#3E2252] sm:text-[18px]">
+
+              {/* Harmonized Khmer + Latin serif typography */}
+              <p
+                style={{ fontFamily: '"Battambang", "Cormorant Garamond", Georgia, serif' }}
+                className="mt-1 text-[20px] font-bold leading-[1.5] tracking-[0.02em] text-[#3B1E50] drop-shadow-[0_1px_10px_rgba(255,251,244,1)] sm:text-[23px]"
+              >
                 {guestName}
               </p>
+
+              {/* Slender tapered gold underline */}
+              <div className="mt-2 flex items-center justify-center gap-2">
+                <span className="h-px w-12 bg-gradient-to-r from-transparent via-gold/80 to-gold" />
+                <span className="h-1.5 w-1.5 rotate-45 bg-gold-dark" />
+                <span className="h-px w-12 bg-gradient-to-l from-transparent via-gold/80 to-gold" />
+              </div>
             </div>
           </div>
         ) : null}
