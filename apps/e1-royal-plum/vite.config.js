@@ -8,7 +8,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
-      '@lurnlurn/guest-kit': fileURLToPath(new URL('./packages/guest-kit/index.js', import.meta.url)),
+      '@lurnlurn/guest-kit': fileURLToPath(new URL('../../packages/guest-kit/index.js', import.meta.url)),
     },
   },
   build: {

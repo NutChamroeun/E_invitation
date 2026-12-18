@@ -1,0 +1,245 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --gold-primary: #8A6A1F;
+    --gold-deep: #3E2E12;
+    --gold-ink: #2E2210;
+    --gold: #C6A24C;
+    --gold-light: #EAD18F;
+    --gold-dark: #8E6D20;
+    --linen: #E7DEC9;
+    --ivory: #FBF8F1;
+  }
+
+  html,
+  body,
+  #root,
+  main {
+    overflow-x: clip;
+  }
+
+  html {
+    scroll-behavior: auto;
+    background-color: #FBF8F1;
+    color: #2E2210;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: "Battambang", "Cormorant Garamond", Georgia, serif;
+    line-height: 1.9;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+.font-moul {
+  font-family: "Moul", serif;
+  line-height: 1.95;
+  letter-spacing: 0.01em;
+}
+
+.font-khmer {
+  font-family: "Battambang", "Cormorant Garamond", Georgia, serif;
+  line-height: 1.9;
+}
+
+.font-editorial {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Luxury metallic gold foil text shimmer */
+.text-gold-foil {
+  background: linear-gradient(
+    135deg,
+    #8E6D20 0%,
+    #C6A24C 28%,
+    #EDE3B4 50%,
+    #C6A24C 72%,
+    #8C6A1D 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Couture paper stationery card surface */
+.couture-card {
+  background-color: #FBF7EE;
+  background-image:
+    linear-gradient(165deg, rgba(255, 253, 248, 0.5) 0%, rgba(250, 245, 234, 0.35) 55%, rgba(244, 236, 220, 0.5) 100%),
+    url('/images/damask-tile.webp');
+  background-size: auto, 280px 280px;
+  box-shadow:
+    0 22px 54px -18px rgba(62, 46, 18, 0.2),
+    0 4px 16px -4px rgba(198, 162, 76, 0.16);
+}
+
+@keyframes medallion-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-medallion-spin {
+  animation: medallion-spin 9s linear infinite;
+}
+
+.animate-medallion-paused {
+  animation-play-state: paused;
+}
+
+@keyframes ripple-ring {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(2.35);
+    opacity: 0;
+  }
+}
+
+.animate-ripple-1 {
+  animation: ripple-ring 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-ripple-2 {
+  animation: ripple-ring 2.4s cubic-bezier(0.16, 1, 0.3, 1) 1.2s infinite;
+}
+
+@keyframes map-pin-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-pin-bounce {
+  animation: map-pin-bounce 2.1s ease-in-out infinite;
+}
+
+@keyframes float-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(6px, -11px, 0) rotate(6deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-medallion-spin,
+  .animate-ripple-1,
+  .animate-ripple-2,
+  .animate-pin-bounce {
+    animation: none !important;
+  }
+}
+@keyframes arch-sheen {
+  0%, 62% {
+    transform: translateX(-140%) rotate(12deg);
+    opacity: 0;
+  }
+  74% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(360%) rotate(12deg);
+    opacity: 0;
+  }
+}
+
+.arch-gold-sheen {
+  animation: arch-sheen 6.5s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+}
+
+@keyframes ken-burns-breath {
+  0%, 100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.045) translate3d(0, -1.5%, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: ken-burns-breath 15s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes scroll-cue {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+}
+
+.animate-scroll-cue {
+  animation: scroll-cue 2.2s ease-in-out infinite;
+}
+
+@keyframes gold-twinkle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.75);
+    opacity: 0.18;
+  }
+  50% {
+    transform: translate3d(6px, -16px, 0) scale(1.25);
+    opacity: 0.72;
+  }
+}
+
+.animate-ripple-3 {
+  animation: ripple-ring 2.4s cubic-bezier(0.16, 1, 0.3, 1) 1.8s infinite;
+}
+
+@keyframes lotus-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 3px rgba(198, 162, 76, 0.25));
+    transform: scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 10px rgba(234, 209, 143, 0.65));
+    transform: scale(1.04);
+  }
+}
+
+.animate-lotus-glow {
+  animation: lotus-glow 4.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arch-gold-sheen,
+  .animate-ken-burns,
+  .animate-scroll-cue,
+  .animate-ripple-3,
+  .animate-lotus-glow {
+    animation: none !important;
+  }
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
