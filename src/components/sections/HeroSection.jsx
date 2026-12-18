@@ -90,7 +90,7 @@ export default function HeroSection({ guestName }) {
                 សិរីមង្គលអាពាហ៍ពិពាហ៍
               </p>
               <p className="font-serif-en -mt-1 text-[9.5px] tracking-[0.3em] text-gold-dark uppercase sm:text-[10.5px]">
-                The Wedding Celebration Of
+                The Wedding Celebration
               </p>
               {guestName ? (
                 <p className="font-khmer mt-0.5 text-[11px] text-ink-muted">
