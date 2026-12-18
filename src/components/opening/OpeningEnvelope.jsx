@@ -33,6 +33,7 @@ export default function OpeningEnvelope({ guestName, onOpenStart, onRevealMain, 
   const leftShadowRef = useRef(null)
   const rightShadowRef = useRef(null)
   const seamGlowRef = useRef(null)
+  const guestCardRef = useRef(null)
   const hintRef = useRef(null)
   const burstRef = useRef(null)
 
@@ -102,6 +103,7 @@ export default function OpeningEnvelope({ guestName, onOpenStart, onRevealMain, 
     }
 
     gsap.to(hintRef.current, { opacity: 0, y: 10, duration: 0.3, ease: 'power2.in' })
+    if (guestCardRef.current) { gsap.to(guestCardRef.current, { rotateX: -40, y: -18, opacity: 0, duration: 0.45, ease: 'power3.in' }) }
 
     const vid = videoRef.current
     if (vid) {
@@ -241,17 +243,41 @@ export default function OpeningEnvelope({ guestName, onOpenStart, onRevealMain, 
           ))}
         </div>
 
+        {/* ── PERSONALIZED GUEST NAME PLAQUE ON FRONT OF E-INVITATION PAPER (when ?to=Name) ── */}
+        {guestName ? (
+          <div
+            style={{ paddingTop: 'max(9dvh, env(safe-area-inset-top, 20px))', perspective: '1200px' }}
+            className="pointer-events-none absolute inset-x-0 top-0 z-30 flex justify-center px-6"
+          >
+            <div
+              ref={guestCardRef}
+              className="preserve-3d relative w-full max-w-[300px] rounded-[22px] border border-gold/70 bg-[#FCF9F4]/80 px-5 py-3.5 text-center shadow-[0_14px_34px_rgba(52,32,68,0.16),inset_0_1px_0_rgba(255,255,255,0.92)] backdrop-blur-md sm:max-w-[340px] sm:px-6 sm:py-4"
+            >
+              <div className="pointer-events-none absolute inset-[4px] rounded-[17px] border border-gold/35" aria-hidden="true" />
+              <p className="font-khmer relative z-10 text-xs font-bold text-gold-dark sm:text-[13px]">
+                សូមគោរពអញ្ជើញ
+              </p>
+              <p className="font-serif-en relative z-10 -mt-0.5 text-[9.5px] font-semibold tracking-[0.3em] text-ink-muted uppercase">
+                Respectfully Inviting
+              </p>
+              <div className="relative z-10 my-1.5 flex items-center justify-center gap-2">
+                <span className="h-px w-8 bg-gradient-to-r from-transparent to-gold/80" />
+                <span className="h-1.5 w-1.5 rotate-45 bg-gold" />
+                <span className="h-px w-8 bg-gradient-to-l from-transparent to-gold/80" />
+              </div>
+              <p className="font-moul relative z-10 text-[16px] leading-[1.7] text-[#3E2252] sm:text-[18px]">
+                {guestName}
+              </p>
+            </div>
+          </div>
+        ) : null}
+
         {/* ── MINIMAL, CRYSTAL-CLEAR "TAP TO OPEN" TYPOGRAPHIC CUE ONLY ── */}
         <div
           ref={hintRef}
           style={{ paddingBottom: 'max(6.5dvh, env(safe-area-inset-bottom, 22px))' }}
           className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex flex-col items-center px-6 text-center"
         >
-          {guestName ? (
-            <p className="font-khmer mb-2 text-xs text-[#4A2C5E] drop-shadow-[0_1px_8px_rgba(255,250,240,0.98)]">
-              គោរពជូន <span className="font-bold">{guestName}</span>
-            </p>
-          ) : null}
 
           <motion.div
             animate={{ opacity: [0.72, 1, 0.72], y: [0, -3, 0] }}

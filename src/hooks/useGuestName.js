@@ -1,11 +1,10 @@
 import { useState } from 'react'
 
-/** Reads ?guest=Name (or ?to=Name) so each guest gets a personalized envelope. */
+/** Reads ?to=Name (or ?guest=Name) and allows live host preview updates. */
 export function useGuestName() {
-  const [name] = useState(() => {
+  return useState(() => {
     if (typeof window === 'undefined') return ''
     const params = new URLSearchParams(window.location.search)
-    return (params.get('guest') || params.get('to') || '').trim().slice(0, 60)
+    return (params.get('to') || params.get('guest') || '').trim().slice(0, 80)
   })
-  return name
 }

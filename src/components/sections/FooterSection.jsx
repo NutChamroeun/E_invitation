@@ -10,7 +10,7 @@ import InteractiveCard from '../ui/InteractiveCard'
 import KhqrModal from '../ui/KhqrModal'
 import MagneticButton from '../ui/MagneticButton'
 
-export default function FooterSection() {
+export default function FooterSection({ onOpenShare }) {
   const [qrOpen, setQrOpen] = useState(false)
   const weddingDate = formatWedding(invitation.date)
 
@@ -117,6 +117,23 @@ export default function FooterSection() {
           </div>
         </InteractiveCard>
       </div>
+
+      {/* Discreet Personalized Guest Link Generator trigger */}
+      {onOpenShare ? (
+        <div data-reveal="fade-up" className="mt-7 flex justify-center">
+          <button
+            type="button"
+            onClick={onOpenShare}
+            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-lilac/70 bg-cream/85 px-4 py-1.5 font-khmer text-xs font-bold text-plum shadow-2xs backdrop-blur-sm transition-all hover:border-gold hover:bg-plum hover:text-gold-light"
+          >
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <span>បង្កើតតំណអញ្ជើញភ្ញៀវ · Share Link</span>
+          </button>
+        </div>
+      ) : null}
 
       {/* Compact Studio Credit Badge: Powered by LurnLurn Cambodia */}
       <div data-reveal="fade-up" className="mt-8 flex justify-center">
