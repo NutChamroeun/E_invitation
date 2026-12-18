@@ -1,0 +1,137 @@
+import { useEffect, useRef, useState } from 'react'
+import { MotionConfig } from 'framer-motion'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Lenis from 'lenis'
+import { invitation } from './config/invitation'
+import { useAudioPlayer } from './hooks/useAudioPlayer'
+import { useBidirectionalScroll } from './hooks/useBidirectionalScroll'
+import { useGuestName } from './hooks/useGuestName'
+import FloatingOrnaments from './components/effects/FloatingOrnaments'
+import FloatingPetals from './components/effects/FloatingPetals'
+import LinenBackdrop from './components/effects/LinenBackdrop'
+import OpeningEnvelope from './components/opening/OpeningEnvelope'
+import CeremonyTimelineSection from './components/sections/CeremonyTimelineSection'
+import FooterSection from './components/sections/FooterSection'
+import GallerySection from './components/sections/GallerySection'
+import HeroSection from './components/sections/HeroSection'
+import InvitationScrollSection from './components/sections/InvitationScrollSection'
+import WeddingInfoSection from './components/sections/WeddingInfoSection'
+import MusicButton from './components/ui/MusicButton'
+import ScrollProgressBar from './components/ui/ScrollProgressBar'
+
+gsap.registerPlugin(ScrollTrigger)
+
+export default function App() {
+  const startOpen = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('open') === '1'
+  const [envelopeDone, setEnvelopeDone] = useState(startOpen)
+  const [mainVisible, setMainVisible] = useState(startOpen)
+  const [doorsOpening, setDoorsOpening] = useState(startOpen)
+  const contentRef = useRef(null)
+  const guestName = useGuestName()
+  const audio = useAudioPlayer(invitation.music)
+
+  useBidirectionalScroll(contentRef, mainVisible)
+
+  useEffect(() => {
+    if (!envelopeDone) return undefined
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+
+    const lenis = new Lenis({
+      duration: 1.05,
+      smoothWheel: true,
+      syncTouch: false,
+    })
+
+    lenis.on('scroll', ScrollTrigger.update)
+    const tick = (time) => lenis.raf(time * 1000)
+    gsap.ticker.add(tick)
+    gsap.ticker.lagSmoothing(0)
+    lenis.scrollTo(0, { immediate: true })
+    ScrollTrigger.refresh()
+
+    return () => {
+      gsap.ticker.remove(tick)
+      lenis.destroy()
+    }
+  }, [envelopeDone])
+
+  // Always start at the top Hero homepage (never restore a stale mid-page scroll position)
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual'
+    }
+    window.scrollTo(0, 0)
+  }, [])
+
+  useEffect(() => {
+    const lock = envelopeDone ? '' : 'hidden'
+    document.documentElement.style.overflow = lock
+    document.body.style.overflow = lock
+    if (envelopeDone) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+    }
+    return () => {
+      document.documentElement.style.overflow = ''
+      document.body.style.overflow = ''
+    }
+  }, [envelopeDone])
+
+  const handleOpenStart = () => {
+    if (invitation.music.playOnOpen && !audio.isPlaying) {
+      audio.play()
+    }
+  }
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <LinenBackdrop />
+
+      {/* Subtle lilac/gold color grade + cinematic film grain */}
+      <div
+        className="pointer-events-none fixed inset-0 z-60"
+        style={{
+          background:
+            'radial-gradient(circle at 50% 25%, rgba(232,213,156,0.06) 0%, rgba(184,159,196,0.05) 60%, rgba(62,39,77,0.08) 100%)',
+        }}
+        aria-hidden="true"
+      />
+      <div className="ambient-sunbeam pointer-events-none fixed -inset-12 z-20" style={{ background: 'radial-gradient(ellipse 55% 40% at 30% 25%, rgba(255,246,214,0.34) 0%, rgba(212,175,55,0.08) 45%, transparent 72%)' }} aria-hidden="true" />
+      <div className="film-grain pointer-events-none fixed inset-0 z-60 opacity-[0.045]" aria-hidden="true" />
+
+      {!envelopeDone ? (
+        <OpeningEnvelope
+          guestName={guestName}
+          onOpenStart={handleOpenStart}
+          onRevealMain={() => setMainVisible(true)}
+          onDoorsOpen={() => { window.scrollTo(0, 0); setDoorsOpening(true) }}
+          onComplete={() => {
+            window.scrollTo(0, 0)
+            setMainVisible(true)
+            setEnvelopeDone(true)
+          }}
+        />
+      ) : null}
+
+      <div
+        ref={contentRef}
+        className={`relative z-10 ${
+          mainVisible ? (doorsOpening ? 'opacity-100 scale-100 blur-0 transition-all duration-1000 ease-out' : 'opacity-100 scale-[0.94] blur-[4px] transition-all duration-500') : 'pointer-events-none opacity-0 scale-[0.94]'
+        }`}
+      >
+        <ScrollProgressBar />
+        <FloatingOrnaments />
+        <FloatingPetals />
+        <main className="overflow-x-clip">
+          <HeroSection guestName={guestName} />
+          <div data-section-depth><InvitationScrollSection /></div>
+          <div data-section-depth><WeddingInfoSection /></div>
+          <div data-section-depth><CeremonyTimelineSection /></div>
+          <div data-section-depth><GallerySection /></div>
+        </main>
+        <FooterSection />
+      </div>
+      {envelopeDone ? <MusicButton isPlaying={audio.isPlaying} onToggle={audio.toggle} onNext={audio.nextTrack} hasPlaylist={audio.hasPlaylist} trackTitle={audio.currentTrack?.title} /> : null}
+    </MotionConfig>
+  )
+}

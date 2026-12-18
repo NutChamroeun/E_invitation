@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+@theme {
+  /* Root Purple Palette inspired by lavender silk, wisteria & amethyst */
+  --color-plum: #5A3E6B;
+  --color-plum-deep: #3E274D;
+  --color-plum-soft: #7B5D8E;
+  --color-lilac: #B89FC4;
+  --color-lilac-light: #E8DEF0;
+  --color-lilac-mist: #F5F0F9;
+
+  /* Harmonized Champagne Gold & Ivory Linen */
+  --color-gold: #C6A24C;
+  --color-gold-light: #E8D59C;
+  --color-gold-dark: #97762B;
+  --color-linen: #F1ECF4;
+  --color-cream: #FAF8FC;
+  --color-cream-warm: #F3EEF7;
+  --color-champagne: #E8D9B8;
+  --color-ink: #382840;
+  --color-ink-muted: #705E7A;
+
+  --font-moul: "Moul", serif;
+  --font-khmer: "Battambang", "Noto Sans Khmer", sans-serif;
+  --font-serif-en: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Pinyon Script", cursive;
+}
+
+@layer base {
+  html {
+    overflow-x: clip;
+    background-color: #F1ECF4;
+    color: #382840;
+    font-family: var(--font-khmer);
+    scroll-behavior: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+    background-color: #F1ECF4;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  h1, h2, h3, h4 {
+    overflow-wrap: break-word;
+  }
+}
+
+/* ── Typography helpers ────────────────────────────────────────────── */
+.font-moul {
+  font-family: var(--font-moul);
+  font-weight: 400;
+  line-height: 1.95;
+  letter-spacing: 0.01em;
+}
+
+.font-khmer {
+  font-family: var(--font-khmer);
+  line-height: 1.9;
+}
+
+.font-serif-en {
+  font-family: var(--font-serif-en);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+/* ── Editorial Linen-Lavender Surface ──────────────────────────────── */
+.linen-card {
+  background-color: rgba(250, 248, 252, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(184, 159, 196, 0.45);
+  box-shadow: 0 14px 40px rgba(62, 39, 77, 0.08);
+}
+
+.text-gold-foil {
+  background: linear-gradient(135deg, #8E6E24 0%, #C6A24C 45%, #DFC57C 58%, #8C6A20 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ── Gold shimmer sweep (~4s for seal, ~4.8s for buttons) ──────────── */
+.gold-shimmer {
+  overflow: hidden;
+}
+
+.gold-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 28%, rgba(255, 252, 255, 0.44) 50%, transparent 72%);
+  transform: translateX(-125%);
+  animation: shimmer-sweep 4.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+.seal-shimmer {
+  overflow: hidden;
+}
+
+.seal-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  background: linear-gradient(120deg, transparent 30%, rgba(255, 246, 206, 0.85) 50%, transparent 70%);
+  transform: translateX(-140%);
+  animation: shimmer-sweep 4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes shimmer-sweep {
+  0%, 58% { transform: translateX(-140%); }
+  100% { transform: translateX(150%); }
+}
+
+/* ── Subtle cinematic film grain & soft lilac/gold grade ───────────── */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* ── 3D Perspective helpers ────────────────────────────────────────── */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.perspective-1600 {
+  perspective: 1600px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* ── Floating lavender & pearl petals ──────────────────────────────── */
+@keyframes petal-fall {
+  0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+  12% { opacity: var(--petal-opacity, 0.44); }
+  85% { opacity: var(--petal-opacity, 0.34); }
+  100% { transform: translate3d(var(--petal-drift, 40px), 108vh, 0) rotate(300deg); opacity: 0; }
+}
+
+.animate-petal {
+  animation: petal-fall var(--petal-duration, 18s) cubic-bezier(0.37, 0, 0.63, 1) var(--petal-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+/* ── Vinyl spin (smooth continuous rotation, pauses cleanly) ───────── */
+@keyframes vinyl-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.vinyl-spin {
+  animation: vinyl-rotate 6.5s linear infinite;
+}
+
+.vinyl-paused {
+  animation-play-state: paused;
+}
+
+/* ── Map pin ripple wave ───────────────────────────────────────────── */
+@keyframes pin-ripple {
+  0% { transform: scale(0.55); opacity: 0.72; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+.animate-pin-ripple {
+  animation: pin-ripple 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* ── Button pulse glow ─────────────────────────────────────────────── */
+@keyframes cta-pulse-glow {
+  0%, 100% {
+    box-shadow: 0 14px 34px rgba(48, 26, 64, 0.42), 0 0 22px rgba(212, 175, 55, 0.24);
+  }
+  50% {
+    box-shadow: 0 16px 38px rgba(72, 42, 98, 0.52), 0 0 34px rgba(232, 213, 156, 0.46);
+  }
+}
+
+.cta-glow-pulse,
+  .ambient-sunbeam {
+  animation: cta-pulse-glow 3s ease-in-out infinite;
+}
+
+
+/* ── Soft drifting champagne-gold ambient light veil (GPU-only) ────── */
+@keyframes sunbeam-drift {
+  0%, 100% { transform: translate3d(-6%, -4%, 0) scale(1); opacity: 0.28; }
+  50% { transform: translate3d(6%, 4%, 0) scale(1.08); opacity: 0.44; }
+}
+
+.ambient-sunbeam {
+  animation: sunbeam-drift 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-petal,
+  .gold-shimmer::after,
+  .seal-shimmer::after,
+  .vinyl-spin,
+  .animate-pin-ripple,
+  .cta-glow-pulse,
+  .ambient-sunbeam {
+    animation: none !important;
+  }
+}
+
+/* Subtle purple scrollbar */
+::-webkit-scrollbar { width: 7px; }
+::-webkit-scrollbar-track { background: #F1ECF4; }
+::-webkit-scrollbar-thumb { background: rgba(123, 93, 142, 0.45); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(90, 62, 107, 0.7); }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
